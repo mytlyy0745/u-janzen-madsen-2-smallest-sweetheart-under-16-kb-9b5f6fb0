@@ -3,7 +3,7 @@ M={'happy':'yay','sad':'sorry','tired':'rest','anxious':'breathe','angry':'vent'
 W=re.compile(r'[^\W_]+').findall
 F=("Tell me more, I am here to listen.","Take your time, I am right here with you.")
 N=lambda w:w!='I'and w[0].isupper()
-try:i=sorted(x for x in os.listdir('/input')if x.endswith('.in'))[0]
+try:i=min(x for x in os.listdir('/input')if x.endswith('.in'))
 except Exception:i=''
 if i:
  d=json.load(open('/input/'+i,encoding='utf-8'));os.makedirs('/output',exist_ok=True);o=open('/output/'+i[:-3]+'.out','w')
@@ -21,7 +21,5 @@ p.append(F[len(s)%2])
 t=' '.join(p)
 if len(t)>400:t=' '.join(p[:-1])
 if len(t)>400:t=n+', '+M[m]+'.'+(' I remember '+', '.join(r)+'.'if r else'')
-e=[]
-for w in W(s):
- if N(w)and w not in e:e.append('mentioned '+w)
+e=list(dict.fromkeys('mentioned '+w for w in W(s)if N(w)))
 o.write(json.dumps({'reply':t,'remember':e})+'\n')
